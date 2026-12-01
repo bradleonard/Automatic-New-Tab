@@ -1,0 +1,58 @@
+{
+  "manifest_version": 2,
+  "name": "Automatic New Tab",
+  "version": "1.0.0",
+  "description": "Opens links, address-bar entries, searches and bookmarks in a new tab automatically. Choose which links and which sites. In the spirit of the classic tab add-ons.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "automatic-new-tab@addon",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg",
+    "128": "icon.svg"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "cookies",
+    "browserSettings",
+    "menus"
+  ],
+  "background": {
+    "scripts": [
+      "settings.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_action": {
+    "default_icon": "icon.svg",
+    "default_title": "Automatic New Tab"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "browser_style": false,
+    "open_in_tab": true
+  },
+  "short_name": "Auto New Tab",
+  "author": "Brad Leonard"
+}

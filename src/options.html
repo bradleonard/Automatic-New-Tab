@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Automatic New Tab – Options</title>
+  <style>
+    header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+    header img { width:40px; height:40px; }
+    header h1 { font-size:20px; margin:0; }
+    .ver { font-size:12px; font-weight:normal; color:#777; }
+    .tagline { font-size:13px; font-style:italic; color:#555; }
+    footer { margin-top:24px; padding-top:10px; border-top:1px solid #ddd; color:#777; font-size:12px; }
+    body { font: 14px system-ui, sans-serif; margin: 16px; max-width: 560px; }
+    h3 { margin: 18px 0 6px; font-size: 14px; }
+    label { display: block; margin: 6px 0; }
+    .hint { color: #777; font-size: 12px; margin-left: 24px; }
+    textarea { width: 100%; height: 140px; font: 13px ui-monospace, monospace; box-sizing: border-box; }
+    #saved { color: #2a7d2a; font-size: 12px; visibility: hidden; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icon.svg" alt="">
+    <div>
+      <h1>Automatic New Tab <span id="version" class="ver"></span></h1>
+      <div class="tagline">In the tradition of Tab-Mix-Plus</div>
+    </div>
+  </header>
+  <label><input type="checkbox" id="enabled"> <b>Enabled</b></label>
+
+  <h3>Which links open in a new tab</h3>
+  <label><input type="checkbox" id="sameSite"> Links to other pages on the same site</label>
+  <label><input type="checkbox" id="crossSite"> Links to a different site</label>
+  <label><input type="checkbox" id="blankTarget"> Links that already open a new tab (target="_blank")</label>
+  <div class="hint">Lets the extension open these so the "switch to new tab" setting applies.</div>
+  <label><input type="checkbox" id="forms"> Form submissions (site searches, filters, logins)</label>
+  <div class="hint">Can break some logins and checkouts; best used with the site list.</div>
+  <div class="hint">Ctrl/Shift/middle-clicks and in-page #anchor links are never changed.</div>
+
+  <h3>Typed, searched and bookmarked pages</h3>
+  <label><input type="checkbox" id="urlbar"> Address bar (typed URLs and searches)</label>
+  <label><input type="checkbox" id="searchbar"> Search bar (the separate search box, if you use it)</label>
+  <label><input type="checkbox" id="bookmarks"> Bookmarks</label>
+  <div class="hint">These always switch to the new tab and apply everywhere (the site list doesn't affect them). Firefox reuses the current tab if it's blank.</div>
+
+  <h3>New tab behavior</h3>
+  <label><input type="checkbox" id="focus"> Switch to the new tab (for page links)</label>
+  <label><input type="checkbox" id="adjacent"> Open it right next to the current tab</label>
+
+  <h3>Sites</h3>
+  <label><input type="radio" name="mode" value="exclude"> Everywhere <b>except</b> the sites below</label>
+  <label><input type="radio" name="mode" value="include"> <b>Only</b> on the sites below</label>
+  <textarea id="sites" placeholder="mail.google.com&#10;youtube.com"></textarea>
+  <div class="hint" style="margin-left:0">One domain per line; covers subdomains too. The toolbar button adds or removes the current site.</div>
+
+  <p id="saved">Saved</p>
+  <footer>Automatic New Tab <span id="version2"></span> · Built by Brad Leonard</footer>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
